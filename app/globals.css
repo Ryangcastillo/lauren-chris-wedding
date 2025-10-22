@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+html,
+body {
+  scroll-behavior: smooth;
+  --background: #ffffff;
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  /* Global background (use the existing svg in /public) */
+  background-image: url('/autumn-bg-file.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  font-weight: 200;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* (cleanup) previous duplicate block removed */
+
+/* Elegant typography classes */
+.font-script {
+  font-family: 'Mr Bedfort', var(--font-la-belle-aurore), cursive;
+  font-weight: 400;
+}
+
+.font-serif {
+  font-family: var(--font-montserrat), serif;
+  font-weight: 300;
+}
+
+.font-sans-light {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 300;
+}
+
+.font-sans-normal {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 400;
+}
+
+/* Define custom font variables */
+:root {
+  --font-hero: 'Mr Bedfort', var(--font-la-belle-aurore), cursive;
+  --font-body: var(--font-montserrat), system-ui, sans-serif;
+}
+
+/* Elegant dividers */
+.elegant-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d4af37, transparent);
+  margin: 2rem auto;
+}
+
+.elegant-divider-short {
+  width: 40px;
+  height: 1px;
+  background: #d4af37;
+  margin: 1rem auto;
+}
+
+/* Ensure sections have proper spacing from fixed header */
+section {
+  scroll-margin-top: 200px;
+}
+
+/* Elegant spacing */
+.elegant-spacing {
+  padding: 8rem 0;
+}
+
+.elegant-spacing-sm {
+  padding: 4rem 0;
+}
+
+/* Thin border utilities */
+.border-elegant {
+  border: 1px solid #e8e8e8;
+}
+
+.border-elegant-gold {
+  border: 1px solid #d4af37;
+}
+
+/* Text shadow for elegant effect */
+.text-elegant-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom button styles */
+.btn-elegant {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  padding: 1rem 2.5rem;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  color: #2a2a2a;
+  transition: all 0.3s ease;
+}
+
+.btn-elegant:hover {
+  background: #2a2a2a;
+  color: white;
+}
+
+.btn-elegant-gold {
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+.btn-elegant-gold:hover {
+  background: #d4af37;
+  color: white;
+}
+
+/* Landing page background (use absolute path from site root) */
+.hero-background {
+  /* removed background — global body now supplies the image */
+  background: transparent;
+}
+
+/* A subtle white overlay to keep text readable over the floral image */
+.hero-background::before {
+  /* no overlay; global body background is used */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Embla carousel styles appended */
+.embla {
+  /* Full-bleed carousel: edge-to-edge */
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  --slide-height: 19rem;
+  --slide-spacing: 1rem;
+  --slide-size: 70%;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+}
+
+.embla__slide__number {
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  border-radius: 1.8rem;
+  font-size: 4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--slide-height);
+  user-select: none;
+}
+
+.embla__controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+
+.embla__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.embla__button {
+  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  width: 3.6rem;
+  height: 3.6rem;
+  z-index: 1;
+  border-radius: 50%;
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.embla__button:disabled {
+  color: var(--detail-high-contrast);
+}
+
+.embla__button__svg {
+  width: 35%;
+  height: 35%;
+}
+
+.embla__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  margin-right: calc((2.6rem - 1.4rem) / 2 * -1);
+}
+
+.embla__dot {
+  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  touch-action: manipulation;
+  display: inline-flex;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.embla__dot:after {
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  content: '';
+}
+
+.embla__dot--selected:after {
+  box-shadow: inset 0 0 0 0.2rem var(--text-body);
+}
